@@ -6,6 +6,8 @@ local paddle = {
 paddle.x = love.graphics.getWidth() / 2 - paddle.w / 2
 paddle.y = love.graphics.getHeight() - 40
 
+local MAX_BALL_SPEED = 600
+
 local ball = {
     w = 16,
     h = 16,
@@ -81,7 +83,7 @@ function love.update(dt)
 
     if checkCollision(ball, paddle) and ball.dy > 0 then
         ball.dy = -ball.dy
-        ball.speed = ball.speed + 30
+        ball.speed = math.min(ball.speed + 30, MAX_BALL_SPEED)
         ball.y = paddle.y - ball.h
     end
 
